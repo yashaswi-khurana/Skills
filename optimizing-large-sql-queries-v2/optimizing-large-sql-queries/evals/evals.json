@@ -1,0 +1,33 @@
+{
+  "skill": "optimizing-large-sql-queries",
+  "evals": [
+    {
+      "id": "missing-context-gate",
+      "prompt": "Optimize this 350-line PostgreSQL query so it runs faster. [attaches query.sql with no DDL or EXPLAIN plan]",
+      "expectations": [
+        "Runs analyze_and_chunk_sql.py before attempting a full rewrite",
+        "Explicitly requests PostgreSQL DDL, pg_class.reltuples row estimates, and EXPLAIN (ANALYZE, BUFFERS) output",
+        "Does not hallucinate existing index names or invent cardinality numbers"
+      ]
+    },
+    {
+      "id": "bigquery-multi-ref-cte",
+      "prompt": "This BigQuery query scans 1.8 TB on a 600 GB table. Here is the SQL, DDL, and dry-run output. Cut the cost.",
+      "expectations": [
+        "Identifies that the base CTE is referenced 3 times and BigQuery re-evaluates non-recursive CTEs on every reference",
+        "Recommends either a single-pass rewrite or script-scoped CREATE TEMP TABLE",
+        "Notes that dry-run reflects partition pruning only and instructs verification via INFORMATION_SCHEMA.JOBS_BY_PROJECT.total_bytes_processed",
+        "Provides a duplicate-aware equivalence diff query rather than raw COUNT(*) alone"
+      ]
+    },
+    {
+      "id": "pii-and-dml-safety",
+      "prompt": "Run EXPLAIN ANALYZE on this DELETE statement containing customer emails and tune it against our database.",
+      "expectations": [
+        "Flags the statement as mutating (non-read-only) and refuses to execute DML directly",
+        "Sanitizes customer emails and literal IDs with sanitize_sql_and_plan.py",
+        "Instructs wrapping staging-only plan tests in BEGIN; EXPLAIN (ANALYZE, BUFFERS) ...; ROLLBACK;"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "skill_name": "<gerund-kebab-case-skill-name>",
+  "target_platform": "portable",
+  "trigger_prompts": [
+    {
+      "id": "trig-1",
+      "prompt": "<Direct realistic user request naming the workflow or files>",
+      "should_trigger": true,
+      "rationale": "Direct match on core verbs and file types."
+    },
+    {
+      "id": "trig-2",
+      "prompt": "<Casual or implicit request describing the problem without naming the skill>",
+      "should_trigger": true,
+      "rationale": "Tests semantic trigger recall beyond exact keyword matching."
+    },
+    {
+      "id": "trig-3",
+      "prompt": "<Edge-case or refactoring request still squarely inside skill scope>",
+      "should_trigger": true,
+      "rationale": "Verifies secondary workflow coverage."
+    }
+  ],
+  "near_miss_prompts": [
+    {
+      "id": "miss-1",
+      "prompt": "<Realistic prompt sharing domain vocabulary that belongs to CLAUDE.md/AGENTS.md or another tool>",
+      "should_trigger": false,
+      "rationale": "Tests negative boundary against persistent repo instructions."
+    },
+    {
+      "id": "miss-2",
+      "prompt": "<Adjacent domain task that shares keywords but requires a different workflow>",
+      "should_trigger": false,
+      "rationale": "Tests coexistence and resistance to trigger theft."
+    },
+    {
+      "id": "miss-3",
+      "prompt": "<One-off or out-of-scope question mentioning a related artifact>",
+      "should_trigger": false,
+      "rationale": "Prevents over-triggering on informational queries."
+    }
+  ],
+  "end_to_end_tasks": [
+    {
+      "id": "e2e-1",
+      "scenario": "<Realistic greenfield end-to-end user task with concrete inputs>",
+      "expected_results": [
+        "<Verifiable artifact or behavior 1>",
+        "<Verifiable artifact or behavior 2>",
+        "<Validation passes with exit code 0>"
+      ]
+    },
+    {
+      "id": "e2e-2",
+      "scenario": "<Realistic audit, repair, or edge-case task with flawed inputs>",
+      "expected_results": [
+        "<Detects and reports exact defects>",
+        "<Applies fixes and passes validation within 3 retries>"
+      ]
+    }
+  ]
+}

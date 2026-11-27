@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Read(~/.pgpass)",
+      "Read(**/.env*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import json,re,sys; cmd=json.load(sys.stdin).get('tool_input',{}).get('command',''); blocked=re.search(r'(?i)\\b(drop|truncate|delete|update|insert|alter|grant|revoke)\\b', cmd); print(json.dumps({'hookSpecificOutput':{'hookEventName':'PreToolUse','permissionDecision':'deny','permissionDecisionReason':'Mutating SQL blocked by PreToolUse hook'}})) if blocked else None\""
+          }
+        ]
+      }
+    ]
+  }
+}
